@@ -1,0 +1,33 @@
+===== Passo 5.2 · dois consumidores na mesma fila =====
+$ python produtor.py
+21 mensagens enviadas para http://localhost:9324/000000000000/guias
+$ python consumidor.py   # terminal A
+22:05:30 33790 consumidor ouvindo a fila http://localhost:9324/000000000000/guias
+22:05:32 33790 guia G-R-002 H-Recife
+22:05:32 33790 guia G-R-004 H-Recife
+22:05:32 33790 guia G-R-006 H-Recife
+22:05:32 33790 guia G-R-008 H-Recife
+22:05:32 33790 guia G-R-010 H-Recife
+22:05:32 33790 guia G-R-012 H-Recife
+22:05:32 33790 guia G-R-014 H-Recife
+22:05:32 33790 guia G-R-016 H-Recife
+22:05:32 33790 guia G-R-018 H-Recife
+22:05:32 33790 guia G-R-020 H-Recife
+22:06:02 33790 falhou; volta para a fila: mensagem sem requisicaoId {'ApproximateReceiveCount': '3'}
+$ python consumidor.py   # terminal B
+22:05:30 33792 consumidor ouvindo a fila http://localhost:9324/000000000000/guias
+22:05:32 33792 guia G-R-003 H-Recife
+22:05:32 33792 guia G-R-005 H-Recife
+22:05:32 33792 guia G-R-007 H-Recife
+22:05:32 33792 guia G-R-009 H-Recife
+22:05:32 33792 guia G-R-011 H-Recife
+22:05:32 33792 guia G-R-013 H-Recife
+22:05:32 33792 guia G-R-015 H-Recife
+22:05:32 33792 guia G-R-017 H-Recife
+22:05:32 33792 guia G-R-019 H-Recife
+22:05:32 33792 falhou; volta para a fila: mensagem sem requisicaoId {'ApproximateReceiveCount': '1'}
+22:05:47 33792 guia G-R-001 H-Recife
+22:05:47 33792 falhou; volta para a fila: mensagem sem requisicaoId {'ApproximateReceiveCount': '2'}
+===== resumo =====
+PID 33790: 10 guias -> G-R-002 G-R-004 G-R-006 G-R-008 G-R-010 G-R-012 G-R-014 G-R-016 G-R-018 G-R-020 
+PID 33792: 10 guias -> G-R-003 G-R-005 G-R-007 G-R-009 G-R-011 G-R-013 G-R-015 G-R-017 G-R-019 G-R-001 

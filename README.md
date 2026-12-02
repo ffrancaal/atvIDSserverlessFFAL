@@ -3,6 +3,9 @@
 Infraestrutura de Software · ADS · CESAR School · 2026.2
 Aluno: Felipe Franca Alves de Lima
 
+> **Atividade individual 2 · Mensageria** está na pasta [`mensageria/`](mensageria/) — veja
+> [`mensageria/README.md`](mensageria/README.md) (código, como rodar, evidências e respostas).
+
 Função serverless que gera a **guia de transporte** de uma requisição do Rota Vital, acionada por
 **evento** e por **HTTP** (`POST /guias`), rodando no meu computador.
 

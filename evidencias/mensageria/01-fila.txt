@@ -1,0 +1,18 @@
+===== Passo 2 · ElasticMQ no ar e fila 'guias' criada =====
+$ java -jar mensageria/bin/elasticmq-server-all-1.7.1.jar   (pid 33711)
+22:04:34.608 [main] INFO  org.elasticmq.server.Main$ - Starting ElasticMQ server (1.7.1) ...
+$ java -version
+openjdk version "25.0.5" 2026-10-20 LTS
+$ aws --version
+aws-cli/1.44.87 Python/3.9.6 Darwin/27.0.0 awscrt/0.31.2 botocore/1.42.97
+$ aws sqs create-queue --queue-name guias --attributes VisibilityTimeout=15 --endpoint-url http://localhost:9324
+{
+    "QueueUrl": "http://localhost:9324/000000000000/guias"
+}
+$ aws sqs get-queue-attributes --queue-url http://localhost:9324/000000000000/guias --attribute-names VisibilityTimeout ApproximateNumberOfMessages --endpoint-url http://localhost:9324
+{
+    "Attributes": {
+        "VisibilityTimeout": "15",
+        "ApproximateNumberOfMessages": "0"
+    }
+}

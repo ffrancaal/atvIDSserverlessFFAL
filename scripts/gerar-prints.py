@@ -1,6 +1,7 @@
 """Renderiza as saídas de evidencias/gcp/*.txt como imagens PNG estilo terminal.
 
-Uso: .venv/bin/python scripts/gerar-prints.py
+Uso: .venv/bin/python scripts/gerar-prints.py              (atividade 1)
+     .venv/bin/python scripts/gerar-prints.py mensageria   (atividade 2)
 """
 import sys
 from pathlib import Path
@@ -21,9 +22,9 @@ def cor(linha):
         return CMD
     if linha.startswith("====="):
         return TIT
-    if "HTTP 5" in linha or "Exception" in linha or "ERROR" in linha or "Error" in linha:
+    if "HTTP 5" in linha or "falhou" in linha or "Exception" in linha or "ERROR" in linha or "Error" in linha:
         return ERRO
-    if "HTTP 2" in linha or linha.startswith(">>") or "passed" in linha:
+    if "HTTP 2" in linha or " guia G-" in linha or linha.startswith(">>") or "passed" in linha:
         return OK
     return TEXTO
 
@@ -32,9 +33,9 @@ def quebrar(linha, largura=140):
     return [linha[i:i + largura] for i in range(0, max(len(linha), 1), largura)]
 
 
-def render(nome):
+def render(nome, pasta=PASTA, destino_dir=RAIZ / "evidencias"):
     linhas = []
-    for l in (PASTA / f"{nome}.txt").read_text().splitlines():
+    for l in (pasta / f"{nome}.txt").read_text().splitlines():
         linhas += quebrar(l)
     alt_linha = 20
     w = 1400
@@ -49,11 +50,17 @@ def render(nome):
     for l in linhas:
         d.text((14, y), l, font=FONTE, fill=cor(l))
         y += alt_linha
-    destino = RAIZ / "evidencias" / f"{nome}.png"
+    destino = destino_dir / f"{nome}.png"
     img.save(destino)
     print(destino.relative_to(RAIZ))
 
 
+MENSAGERIA = RAIZ / "evidencias" / "mensageria"
+
 if __name__ == "__main__":
-    for n in (sys.argv[1:] or ARQUIVOS):
-        render(n)
+    if sys.argv[1:] == ["mensageria"]:
+        for txt in sorted(MENSAGERIA.glob("0*.txt")):
+            render(txt.stem, MENSAGERIA, MENSAGERIA)
+    else:
+        for n in (sys.argv[1:] or ARQUIVOS):
+            render(n)

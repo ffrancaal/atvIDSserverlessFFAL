@@ -1,0 +1,18 @@
+22:04:34.608 [main] INFO  org.elasticmq.server.Main$ - Starting ElasticMQ server (1.7.1) ...
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.apache.pekko.util.Unsafe (file:/Users/felipefranca/Documents/GitHub/atvIDSserverlessFFAL/mensageria/bin/elasticmq-server-all-1.7.1.jar)
+WARNING: Please consider reporting this to the maintainers of class org.apache.pekko.util.Unsafe
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+22:04:34.763 [elasticmq-pekko.actor.default-dispatcher-4] INFO  o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+22:04:35.083 [elasticmq-pekko.actor.default-dispatcher-4] INFO  o.e.rest.sqs.TheSQSRestServerBuilder - Started SQS rest server, bind address 0.0.0.0:9324, visible server address http://localhost:9324
+22:04:35.113 [main] INFO  o.e.rest.sqs.TheSQSRestServerBuilder - Metrics MBean org.elasticmq:name=Queues successfully registered
+22:04:35.114 [main] INFO  org.elasticmq.server.Main$ - === ElasticMQ server (1.7.1) started in 650 ms ===
+22:04:35.979 [elasticmq-pekko.actor.default-dispatcher-9] INFO  o.elasticmq.actor.QueueManagerActor - Creating queue CreateQueueData(guias,Some(MillisVisibilityTimeout(15000)),None,None,None,None,None,false,false,None,None,Map())
+22:05:28.929 [elasticmq-pekko.actor.default-dispatcher-12] INFO  o.elasticmq.actor.queue.QueueActor - guias: Clearing queue
+22:06:07.619 [elasticmq-pekko.actor.default-dispatcher-4] INFO  o.elasticmq.actor.queue.QueueActor - guias: Clearing queue
+22:06:07.843 [elasticmq-pekko.actor.default-dispatcher-14] INFO  o.elasticmq.actor.QueueManagerActor - Creating queue CreateQueueData(guias-mortas,None,None,None,None,None,None,false,false,None,None,Map())
+22:06:08.073 [elasticmq-pekko.actor.default-dispatcher-10] INFO  o.elasticmq.actor.QueueManagerActor - Creating queue CreateQueueData(guias-com-dlq,Some(MillisVisibilityTimeout(15000)),None,None,None,None,Some(DeadLettersQueueData(guias-mortas,3)),false,false,None,None,Map())
+22:07:06.208 [Thread-0] INFO  org.elasticmq.server.Main$ - ElasticMQ server stopping ...
+22:07:10.708 [elasticmq-pekko.actor.default-dispatcher-14] WARN  o.a.pekko.actor.CoordinatedShutdown - Could not addJvmShutdownHook, due to: Shutdown in progress
+22:07:10.710 [elasticmq-pekko.actor.default-dispatcher-14] INFO  o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+22:07:10.719 [Thread-0] INFO  org.elasticmq.server.Main$ - === ElasticMQ server stopped ===

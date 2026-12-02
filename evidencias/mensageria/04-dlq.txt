@@ -1,0 +1,65 @@
+===== Opcional · fila de mensagens mortas (DLQ), maxReceiveCount = 3 =====
+$ aws sqs create-queue --queue-name guias-mortas --endpoint-url http://localhost:9324
+{
+    "QueueUrl": "http://localhost:9324/000000000000/guias-mortas"
+}
+$ aws sqs create-queue --queue-name guias-com-dlq --endpoint-url http://localhost:9324 --attributes {"VisibilityTimeout":"15","RedrivePolicy":"{\"deadLetterTargetArn\":\"arn:aws:sqs:us-east-1:000000000000:guias-mortas\",\"maxReceiveCount\":\"3\"}"}
+{
+    "QueueUrl": "http://localhost:9324/000000000000/guias-com-dlq"
+}
+$ aws sqs get-queue-attributes --queue-url http://localhost:9324/000000000000/guias-com-dlq --attribute-names VisibilityTimeout RedrivePolicy --endpoint-url http://localhost:9324
+{
+    "Attributes": {
+        "VisibilityTimeout": "15",
+        "RedrivePolicy": "{\"deadLetterTargetArn\":\"arn:aws:sqs:elasticmq:000000000000:guias-mortas\",\"maxReceiveCount\":3}"
+    }
+}
+$ FILA=guias-com-dlq python produtor.py
+21 mensagens enviadas para http://localhost:9324/000000000000/guias-com-dlq
+$ FILA=guias-com-dlq python consumidor.py
+22:06:08 33836 consumidor ouvindo a fila http://localhost:9324/000000000000/guias-com-dlq
+22:06:10 33836 guia G-R-001 H-Recife
+22:06:10 33836 guia G-R-002 H-Recife
+22:06:10 33836 guia G-R-003 H-Recife
+22:06:10 33836 guia G-R-004 H-Recife
+22:06:10 33836 guia G-R-005 H-Recife
+22:06:10 33836 guia G-R-006 H-Recife
+22:06:10 33836 guia G-R-007 H-Recife
+22:06:10 33836 guia G-R-008 H-Recife
+22:06:10 33836 guia G-R-009 H-Recife
+22:06:10 33836 guia G-R-010 H-Recife
+22:06:10 33836 guia G-R-011 H-Recife
+22:06:10 33836 guia G-R-012 H-Recife
+22:06:10 33836 guia G-R-013 H-Recife
+22:06:10 33836 guia G-R-014 H-Recife
+22:06:10 33836 guia G-R-015 H-Recife
+22:06:10 33836 guia G-R-016 H-Recife
+22:06:10 33836 guia G-R-017 H-Recife
+22:06:10 33836 guia G-R-018 H-Recife
+22:06:10 33836 guia G-R-019 H-Recife
+22:06:10 33836 guia G-R-020 H-Recife
+22:06:10 33836 falhou; volta para a fila: mensagem sem requisicaoId {'ApproximateReceiveCount': '1'}
+22:06:25 33836 falhou; volta para a fila: mensagem sem requisicaoId {'ApproximateReceiveCount': '2'}
+22:06:40 33836 falhou; volta para a fila: mensagem sem requisicaoId {'ApproximateReceiveCount': '3'}
+===== depois de 3 recebimentos a inválida foi para guias-mortas =====
+$ aws sqs get-queue-attributes --queue-url http://localhost:9324/000000000000/guias-com-dlq --attribute-names ApproximateNumberOfMessages ApproximateNumberOfMessagesNotVisible --endpoint-url http://localhost:9324
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0"
+    }
+}
+$ aws sqs receive-message --queue-url http://localhost:9324/000000000000/guias-mortas --attribute-names ApproximateReceiveCount --endpoint-url http://localhost:9324
+{
+    "Messages": [
+        {
+            "MessageId": "7bed2c92-8423-484a-bf41-b6983f9b3c42",
+            "ReceiptHandle": "7bed2c92-8423-484a-bf41-b6983f9b3c42#4b5affb4-5490-410f-8e04-9e762e62c86b",
+            "MD5OfBody": "d2ed8f80bc4357ba5765b4dd10db25eb",
+            "Body": "{\"hospital\": \"H-Recife\"}",
+            "Attributes": {
+                "ApproximateReceiveCount": "4"
+            }
+        }
+    ]
+}
